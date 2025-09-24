@@ -2,27 +2,25 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "CMake Build",
+            "label": "Make Build",
             "type": "shell",
-            "command": "cmake",
-            "args": ["-S", ".", "-B", "build"],
+            "command": "make",
             "group": "build",
             "problemMatcher": ["$gcc"]
         },
         {
-            "label": "CMake Compile",
+            "label": "Make Clean",
             "type": "shell",
-            "command": "cmake",
-            "args": ["--build", "build"],
+            "command": "make clean",
             "group": "build",
-            "problemMatcher": ["$gcc"]
+            "problemMatcher": []
         },
         {
             "label": "Run Server",
             "type": "shell",
-            "command": "./build/server",
+            "command": "./server",
             "group": "test",
-            "dependsOn": ["CMake Build", "CMake Compile"]
+            "dependsOn": ["Make Build"]
         }
     ]
 }

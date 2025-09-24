@@ -1,8 +1,11 @@
 # syntax=docker/dockerfile:1
-FROM debian:stable-slim
+FROM fedora:latest AS build-env
+WORKDIR /build
+COPY server ./
+
+FROM fedora:latest
 WORKDIR /app
-RUN apt-get update && apt-get install -y gcc make && rm -rf /var/lib/apt/lists/*
-COPY . .
-RUN make
+COPY --from=build-env /build/server ./server
 EXPOSE 8888
-CMD ["/app/server"]
+ENTRYPOINT ["/app/server"]
+CMD ["8888"]
